@@ -12,7 +12,7 @@ import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlin.concurrent.thread
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private var bitmap: Bitmap? = null
     private lateinit var preview: ImageView
     private lateinit var status: TextView
