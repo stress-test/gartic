@@ -1,25 +1,17 @@
-# AI Gartic Painter (Android MVP)
+# AI Gartic Painter V2
+Android prototype: image-to-sketch stroke generation and screen drawing through AccessibilityService.
 
-Ứng dụng Android chọn ảnh rồi chuyển ảnh thành các nét biên và dùng Android AccessibilityService để vẽ trực tiếp lên màn hình ứng dụng đang mở.
+## Build APK on GitHub
+1. Create a new empty repository and upload the ZIP contents (including hidden `.github` folder).
+2. Open Actions → Build AI Gartic Painter V2 → Run workflow.
+3. Download artifact `AI-Gartic-Painter-V2-APK`, then extract `app-debug.apk`.
 
-## Tình trạng
-Đây là bản MVP/source project, chưa phải APK đã biên dịch và chưa được kiểm thử trên thiết bị thực tế.
+## Use
+1. Install and open the app; choose an image.
+2. Open Android Settings → Accessibility → Installed/Downloaded apps → AI Gartic Painter → enable.
+3. Return to app. Set canvas bounds as percentages of full screen (defaults: 5,18,95,78) and tap TẠO NÉT VẼ.
+4. Open Gartic Phone in Chrome and enter a drawing round with the blank canvas visible.
+5. Pull down notifications and tap BẮT ĐẦU. Tap DỪNG to stop.
 
-## Cách mở
-1. Giải nén ZIP.
-2. Mở thư mục `AIGarticPainter` bằng Android Studio (bản hỗ trợ Android Gradle Plugin 8.7.3).
-3. Chờ Gradle Sync, sau đó Build > Build APK(s).
-4. Cài APK lên điện thoại Android.
-
-## Cách dùng
-1. Mở AI Gartic Painter và chọn ảnh.
-2. Nhấn **Bật quyền vẽ trên màn hình**; trong Accessibility bật dịch vụ AI Gartic Painter.
-3. Mở Gartic Phone và vào màn hình vẽ.
-4. Xác định vùng canvas theo tọa độ pixel của màn hình, nhập X, Y, rộng, cao trong app.
-5. Quay lại app, nhấn bắt đầu. Có thể nhấn Dừng để ngắt.
-
-## Lưu ý quan trọng
-- Android yêu cầu người dùng tự bật quyền Trợ năng. Quyền này cho phép app thực hiện thao tác chạm/vẽ; chỉ bật cho ứng dụng bạn tin tưởng.
-- Tọa độ mặc định chỉ là giá trị thử nghiệm. Cần căn chỉnh theo kích thước/độ phân giải và vị trí canvas trên thiết bị.
-- Bộ xử lý ảnh hiện tại trích xuất cạnh bằng Sobel và tạo nét ngang; ảnh có nền đơn giản, tương phản tốt sẽ cho kết quả tốt hơn. Đây chưa phải bộ vector hóa hoàn chỉnh.
-- Dịch vụ chỉ vẽ khi bạn nhấn nút bắt đầu; không tự động điều khiển trò chơi hoặc gửi dữ liệu.
+## Notes
+This is a local edge-to-stroke prototype, not a semantic/cloud AI vision model. It smooths and orders detected edges into pen paths but cannot understand objects or guarantee human-like composition. You must calibrate canvas bounds; browser bars, zoom, orientation, and game layout affect alignment. Accessibility permission allows the app to send touch gestures. Test on a blank canvas first.
